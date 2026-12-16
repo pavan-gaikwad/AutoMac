@@ -2,7 +2,7 @@
 
 Updated 16 December 2026 · [Tracker](TRACKER.md) · [Latency plan](LATENCY_PLAN.md) · [Behavior spec](specs/low-latency-commands.md) · [Shortcut guide and audit](SHORTCUTS.md)
 
-The [AutoMac website](https://pavan-gaikwad.github.io/AutoMac/) and repository share a custom social preview. Keep the download and setup details in sync with each release.
+The [AutoMac website source](docs/index.html) and repository share a custom social preview. Keep the download and setup details in sync with each release.
 
 The [Calendar simulation](specs/public-release.md#calendar-example) is available in the README as a looping GIF and an MP4.
 

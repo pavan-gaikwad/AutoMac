@@ -4,7 +4,7 @@
 
 ## Launch page · 16 December 2026
 
-Built the [GitHub Pages site](https://pavan-gaikwad.github.io/AutoMac/) from main /docs. Checked desktop and phone layouts, keyboard navigation to setup, the local assets, the poster and the direct MP4 fallback. Verified the public v0.1.2 DMG against its published SHA-256. GitHub confirmed the custom repository social image. No app or installer changes.
+Built the site from main /docs. The initial GitHub Pages deployment inherited an unavailable custom domain. Withheld the website link pending verification. Checked desktop and phone layouts, keyboard navigation to setup, the local assets, the poster and the direct MP4 fallback. Verified the public v0.1.2 DMG against its published SHA-256. GitHub confirmed the custom repository social image. No app or installer changes.
 
 ## README demo · 16 December 2026
 
