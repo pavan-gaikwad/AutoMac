@@ -200,3 +200,8 @@ Use a disposable profile and stub key, model catalog and permission responses. N
 | ON-15 | Request speech access from Settings and on first voice use. Deliver completion on a background queue or cancel listening while waiting. | No isolation crash. Only a current authorized session may start recognition. Denied and cancelled requests execute nothing. |
 
 DMG-05 release follow-up · For v0.1.2, download the latest DMG from the README, compare its checksum and verify build 3. Check ON-01–15 on a new profile and Review setup on upgrade. Confirm earlier release links still resolve.
+
+## README demo
+
+- Play the GIF through the loop and open the linked MP4. Verify the simulation label remains visible. Calendar opens and shows both December 19 events. Only Design review moves to December 21, still 10–11 AM. Coffee break stays on December 19. No connected calendar is accessed. Check that captions and results remain readable at README width.
+- Reject unrelated windows, names, account information, keys, audio or identifying metadata. Disable images and verify the description, video link and installation instructions remain available.

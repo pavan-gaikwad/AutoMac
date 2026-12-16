@@ -34,3 +34,11 @@ Ship version 0.1.1 (build 2) as AutoMac-0.1.1-arm64.dmg with the same Apple sili
 ## Guided setup and speech fix · v0.1.2
 
 Ship [onboarding](onboarding.md) and the shared speech authorization callback fix in build 3. Retain the signed Apple silicon distribution workflow, bundle identity, icon, macOS 14 minimum, license and permissions. Publish AutoMac-0.1.2-arm64.dmg and its SHA-256 checksum as the latest GitHub release. Retain prior releases. Verify the README download anonymously. Leave the installed development copy and its user data untouched.
+
+## README demo
+
+Show AutoMac commands and their results in a silent, captioned demo. Label simulated examples throughout playback. Limit the capture to the command panel and the relevant public example window. Exclude personal names, account details and unrelated windows. Link the inline GIF preview to the MP4 and keep installation instructions accessible without playback.
+
+### Calendar example
+
+Use a clearly labeled simulation for the Calendar preview to avoid reading or editing connected calendars. Open Calendar, show the December 19, 2026 schedule, then move Design review to December 21 at 10 AM. Keep the time and duration unchanged and leave other events in place. Use the existing AutoMac command bar as the visual reference.

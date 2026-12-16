@@ -2,6 +2,10 @@
 
 16 December 2026 · [Roadmap](ROADMAP.md) · [Latency plan](LATENCY_PLAN.md) · [Behavior spec](specs/low-latency-commands.md) · [UI scenarios](UI_TEST_SCENARIOS_SPEC.md)
 
+## README demo · 16 December 2026
+
+Published an 18-second Calendar simulation in the README. The looping GIF links to the MP4. Both show a sample design review moving from December 19 to December 21 at 10 AM.
+
 ## Public release · 16 December 2026
 
 [Release policy](specs/public-release.md) · [AutoMac Community License 1.0](LICENSE) · [Official repository](https://github.com/pavan-gaikwad/AutoMac)

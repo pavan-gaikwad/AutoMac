@@ -4,6 +4,10 @@
 
 Control your Mac by voice or text. Open apps, switch tabs and search the web with native macOS commands. For tasks that need visual context, AutoMac can use a vision model to interpret your screen.
 
+[![Calendar simulation showing AutoMac opening Calendar, listing December 19 events and moving Design review to December 21](docs/media/automac-demo.gif)](docs/media/automac-demo.mp4?raw=true)
+
+[Watch the 18-second Calendar simulation (MP4)](docs/media/automac-demo.mp4?raw=true)
+
 ## Install on Apple silicon
 
 **[Download AutoMac 0.1.2 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.2/AutoMac-0.1.2-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.2)
