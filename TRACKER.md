@@ -122,3 +122,7 @@ ICON-01–02 · Selected the flat monochrome A and cursor. Verified all ten icon
 ### Speech authorization crash · 16 December 2026
 
 Crash reports showed main-actor assertions in both onboarding and first voice use when macOS returned authorization on a background queue. Shared the queue-independent callback across both paths. All 125 tests passed including background grant, denial, restriction and existing permission cases. Signed local release build resumed step 3 after live key revalidation and showed all four permissions allowed. User confirmed the repaired app works. Fresh macOS prompt and live voice retesting remain separate checks.
+
+### Published v0.1.2 · build 3
+
+[GitHub release](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.2) from 799545d. All 125 release-mode tests passed from a clean snapshot. Apple notarized the signed DMG. Downloaded the public README asset and checksum without authentication. Verified SHA-256, stapled ticket, Gatekeeper acceptance for image and copied app, arm64 architecture, build version, license and icon. Earlier releases retained.
