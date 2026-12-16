@@ -176,3 +176,27 @@ Use a staging repository with a non-maintainer account for GitHub checks. See th
 ICON-01 · Inspect the A and pointer in the selected monochrome design at 128, 32 and 16 px. Check the silhouette, contrast and transparent corners. Verify Finder rendering separately when integrated.
 
 ICON-02 · Check the v0.1.1 app in Finder on the mounted disk and after copying it. Expect the monochrome A and pointer, version 0.1.1 build 2 and unchanged menu bar symbols. Run scripts/test-app-icon.sh against both bundles. A disposable copy with the icon removed must fail validation. Verify both release links and the v0.1.1 checksum.
+
+## First launch onboarding
+
+Use a disposable profile and stub key, model catalog and permission responses. Never put credentials in fixtures, captures or logs. Repeat system prompt checks in a signed app on a fresh Mac.
+
+| ID | Action | Expected result |
+|---|---|---|
+| ON-01 | Launch fresh, close and resume midway. Try a hotkey and HUD command. | Frontmost setup, no early prompts, listening, capture or execution. Restores nonsecret choices and rechecks state. |
+| ON-02 | Try empty, invalid, expired and management keys. Retry with a valid key. | Continue blocked until valid. Only key metadata requested. Keychain save succeeds before advancing. |
+| ON-03 | Simulate offline, 429, timeouts, malformed reply, editing during verification and Keychain write failure. | Recovery is actionable. Stale replies ignored. Existing keys preserved. No secrets emitted. |
+| ON-04 | Verify existing Keychain and environment keys, including when both exist. Check null, monthly and exhausted limits. | Keychain wins. No secret echoed or copied. Correct budget guidance independent of balance. |
+| ON-05 | Inspect example cost, change either model, override Answers, switch base model, reset. | Defaults and $0.16 example agree. Custom choices hide estimate. Inherited roles change, explicit override persists until reset. |
+| ON-06 | Supply incompatible, unavailable or missing models. | No silent substitution or paid probe. Select a compatible alternative or retry. |
+| ON-07 | Grant, deny or restrict one permission at a time. Return from Settings without granting. Restart when needed. | Only requested prompt appears. Refresh status from macOS. Finish blocked until all four granted. |
+| ON-08 | Grant all four and omit each voice choice in turn. Test every mode, including cloud and always listening. | Both choices required. Costs and listening behavior disclosed before activation. |
+| ON-09 | Revoke permission just before finish. Repeat after completion. Reopen with existing custom settings. | Recheck at finish, contextual repair later. No repeated setup or silent reset on upgrade. |
+| ON-10 | Finish, try “Open Calculator”, simulate launch failure, retry or dismiss. | User initiates local command. No paid task or screenshot. Confirm only observed success. |
+| ON-11 | Test keyboard, VoiceOver, dark mode, larger text, small displays and reduced motion. | Reachable actions and readable, announced states without color dependence. |
+| ON-12 | Revoke the key during setup or revoke a permission during the final key check. Retry with restored access. | No settings commit or command activation until both checks pass. |
+| ON-13 | Open Settings with a stored key. Try a blank save and cancel removal. | Field is empty, blank save disabled and existing credential preserved. Removal requires an explicit confirmation. |
+| ON-14 | Grant Speech Recognition last during setup. Repeat with a denial, a restricted account and with an existing grant after reopening. | The app stays open on the permissions step. Access refreshes without losing selections. Denial or restriction blocks Finish. Existing grants do not prompt again. |
+| ON-15 | Request speech access from Settings and on first voice use. Deliver completion on a background queue or cancel listening while waiting. | No isolation crash. Only a current authorized session may start recognition. Denied and cancelled requests execute nothing. |
+
+DMG-05 release follow-up · For v0.1.2, download the latest DMG from the README, compare its checksum and verify build 3. Check ON-01–15 on a new profile and Review setup on upgrade. Confirm earlier release links still resolve.

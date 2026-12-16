@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MenuBarView: View {
     @ObservedObject var controller: AppController
+    let onReviewSetup: () -> Void
     let onOpenSettings: () -> Void
 
     var body: some View {
@@ -114,6 +115,8 @@ struct MenuBarView: View {
 
             Divider()
 
+            Button("Review setup…", action: onReviewSetup)
+                .disabled(controller.orchestrator.phase.isActive)
             HStack {
                 Button {
                     onOpenSettings()

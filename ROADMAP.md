@@ -32,3 +32,7 @@ Next validation is a live comparison of typed and voice commands, warm and cold 
 ### App icon
 
 The selected flat black-and-white A and cursor is bundled in v0.1.1. Menu bar status symbols are unchanged.
+
+### First launch
+
+[Native onboarding](specs/onboarding.md) and the speech authorization crash fix are included in v0.1.2. Continue clean-install testing of the macOS prompt, live speech, upgrades and accessibility.

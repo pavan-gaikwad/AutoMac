@@ -110,3 +110,15 @@ Implemented the [routing spec](specs/low-latency-commands.md#app-wide-routing-st
 ## App icon · v0.1.1
 
 ICON-01–02 · Selected the flat monochrome A and cursor. Verified all ten icon sizes in the local build, mounted DMG and copied app. Missing icon failed validation. macOS preview displayed the mark with a light system frame. All 114 Swift tests passed. Apple notarized the image and Gatekeeper accepted both the image and copied app.
+
+## First launch · native implementation
+
+[Spec](specs/onboarding.md) · [ON-01–15](UI_TEST_SCENARIOS_SPEC.md#first-launch-onboarding) · Both planned sessions delivered together for v0.1.2.
+
+- Release build and local Apple Development signature verified. All 123 Swift tests passed including nine onboarding cases. Tests cover key metadata and failure paths, stale submission cancellation, credential changes, draft resume, overrides, unavailable models, review cancellation, individual permission gates, revalidation and local routing.
+- Signed native smoke test used an isolated bundle with sample key verification, simulated permissions and the live public OpenRouter catalogs. Checked secure input, both recommended models, advanced controls, disabled Finish at three grants, quit and resume with voice choices preserved, success with four simulated grants and opening the real Calculator app locally. No real key or system grants used.
+- Remaining manual checks include Keychain replacement and removal, permission denial on macOS, upgrades and full accessibility testing.
+
+### Speech authorization crash · 16 December 2026
+
+Crash reports showed main-actor assertions in both onboarding and first voice use when macOS returned authorization on a background queue. Shared the queue-independent callback across both paths. All 125 tests passed including background grant, denial, restriction and existing permission cases. Signed local release build resumed step 3 after live key revalidation and showed all four permissions allowed. User confirmed the repaired app works. Fresh macOS prompt and live voice retesting remain separate checks.

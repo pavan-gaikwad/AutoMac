@@ -217,6 +217,8 @@ public final class SettingsWindowController {
         self.rootViewBuilder = { AnyView(content()) }
     }
 
+    func hide() { window?.orderOut(nil) }
+
     public func show() {
         let window = ensureWindow()
         NSApp.activate(ignoringOtherApps: true)

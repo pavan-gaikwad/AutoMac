@@ -11,6 +11,8 @@ public struct AgentResponseCard: Identifiable, Equatable {
 
 @MainActor
 public final class AppController: ObservableObject {
+    @Published private(set) var settingUp: Bool
+    private var resumeListening = false
     public let settings: SettingsStore
     public let permissions: PermissionManager
     public let voice: VoiceRecognitionService
@@ -44,15 +46,13 @@ public final class AppController: ObservableObject {
         let hotkeyManager = GlobalHotkeyManager()
         let cursorOverlay = AgentCursorOverlay()
 
+        self.settingUp = Onboarding.required(settings)
         self.settings = settings
         self.permissions = permissions
         self.voice = voice
         self.speechFeedback = speechFeedback
         self.hotkeyManager = hotkeyManager
         self.cursorOverlay = cursorOverlay
-
-        // Initialize target-app focus tracking immediately at app launch
-        _ = TargetAppTracker.shared
 
         self.orchestrator = AgentOrchestrator(
             screenCapture: ScreenCaptureService(),
@@ -85,18 +85,35 @@ public final class AppController: ObservableObject {
         }
 
         setupBindings()
-        setupHotkey()
     }
 
     public func attachHUDController(_ controller: FloatingHUDController) {
         self.hudController = controller
-        if settings.voiceMode == .alwaysListening {
-            hudExpanded = false
-            startAlwaysListening()
-        }
+        if !settingUp { activateCommands(listen: settings.voiceMode == .alwaysListening) }
+    }
+
+    func beginReview() {
+        resumeListening = alwaysListeningActive
+        settingUp = true
+        hotkeyManager.unregister()
+        pauseAlwaysListening()
+        cancelEverything()
+        hideHUD()
+    }
+
+    func endSetup(cancelled: Bool = false) {
+        settingUp = false
+        activateCommands(listen: cancelled ? resumeListening : settings.voiceMode == .alwaysListening)
+    }
+
+    private func activateCommands(listen: Bool) {
+        _ = TargetAppTracker.shared
+        setupHotkey()
+        if listen { startAlwaysListening() }
     }
 
     public func startAlwaysListening() {
+        guard !settingUp else { return }
         alwaysListeningActive = true
         if !hudVisible {
             hudExpanded = false
@@ -167,6 +184,7 @@ public final class AppController: ObservableObject {
     }
 
     public func showHUD() {
+        guard !settingUp else { return }
         hudVisible = true
         hudController?.show()
     }
@@ -212,6 +230,7 @@ public final class AppController: ObservableObject {
     }
 
     public func startVoiceListening(pushToTalk: Bool = false, continuous: Bool = false) {
+        guard !settingUp else { return }
         autoResumeTask?.cancel()
         let trace = begin(pushToTalk ? .pushToTalk : .toggle)
         listeningID = trace.id
@@ -283,6 +302,7 @@ public final class AppController: ObservableObject {
     }
 
     public func submitCommand(_ text: String? = nil) {
+        guard !settingUp else { return }
         let goal = (text ?? commandInputText).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !goal.isEmpty else { return }
         let trace = begin(.typed)
@@ -332,14 +352,15 @@ public final class AppController: ObservableObject {
         settings.$hotkeyPreset
             .dropFirst()
             .sink { [weak self] preset in
-                self?.hotkeyManager.register(preset: preset)
+                guard let self, !self.settingUp else { return }
+                self.hotkeyManager.register(preset: preset)
             }
             .store(in: &cancellables)
 
         settings.$voiceMode
             .dropFirst()
             .sink { [weak self] mode in
-                guard let self else { return }
+                guard let self, !self.settingUp else { return }
                 if mode == .alwaysListening {
                     self.startAlwaysListening()
                 } else {
@@ -395,7 +416,7 @@ public final class AppController: ObservableObject {
 
     private func setupHotkey() {
         hotkeyManager.onKeyDown = { [weak self] in
-            guard let self else { return }
+            guard let self, !self.settingUp else { return }
             switch self.settings.voiceMode {
             case .alwaysListening:
                 if !self.hudVisible {

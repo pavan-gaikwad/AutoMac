@@ -6,13 +6,13 @@ Control your Mac by voice or text. Open apps, switch tabs and search the web wit
 
 ## Install on Apple silicon
 
-**[Download AutoMac 0.1.1 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.1/AutoMac-0.1.1-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.1)
+**[Download AutoMac 0.1.2 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.2/AutoMac-0.1.2-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.2)
 
 The signed and notarized DMG requires macOS 14 Sonoma or later on Apple silicon. It does not run on Intel Macs.
 
 1. Open the DMG, drag **AutoMac** into **Applications**, then eject the disk image.
-2. Open AutoMac from Applications and click the waveform icon in the menu bar.
-3. Follow the [permissions and model setup instructions](#first-time-permissions-setup). Try “Open Safari” to test a local command.
+2. Open AutoMac from Applications. New users will see a three-step setup window.
+3. Follow the [setup instructions](#first-time-permissions-setup), then try “Open Calculator”.
 
 Visual commands may send screenshots to your chosen provider. Check what's visible on screen before using them.
 
@@ -38,7 +38,7 @@ After playing a YouTube video in Firefox, try “Pause it” or “Resume it” 
 
 For tasks that need visual control, AutoMac uses the following loop.
 
-1. **Voice Input**: Press and hold your global hotkey (`⌥ Space` by default) to speak a command using Apple's native on-device `Speech` framework (or type directly in the floating HUD).
+1. **Voice Input**: Press and hold your global hotkey (`⌥ Space` by default) to speak a command using Apple’s Speech framework with on-device recognition when available (or type directly in the floating HUD).
 2. **Observe**: Captures your active display via `ScreenCaptureKit` (automatically excluding AutoMac's own floating HUD), inspects interactive macOS UI controls via Accessibility (`AXUIElement`), and overlays Set-of-Mark numbered badges (`[1]`, `[2]`, ...) onto an adaptively compressed JPEG compatible with every OpenRouter decision model.
 3. **Decide**: Sends the screenshot and state to **OpenRouter's System One Decisions API (`POST /api/v1/decisions`)** with typed `noul`, `choice`, and (on TypeSafe Jev) `box` questions. Supports cycling across all multimodal `output_modalities=decisions` models (`~typesafe/jev-latest`, `google/gemini-decision-1`, `openai/gpt-6-luna-decisions`, `microsoft/microsoft-decision-1.1`, `cloudflare/clef-2`, `liquid/d1.3-ultra`, `baseten/bison-1`, `nace-ai/drex-max-v2`, `perplexity/pplx-decider-v1.3:free`, etc.) with live catalog fetching from `GET /api/v1/models?output_modalities=decisions&input_modalities=image`.
 4. **Safety Gate**: Pauses for explicit Approve / Deny confirmation before potentially destructive actions (or every step if enabled in Settings).
@@ -48,11 +48,7 @@ For tasks that need visual control, AutoMac uses the following loop.
 
 - macOS 14.0+ (Sonoma or newer)
 - Swift 6 / Xcode command line tools
-- An API key for **OpenRouter** (recommended, default) or a direct provider:
-  - OpenRouter (`OPENROUTER_API_KEY` or stored in Keychain via Settings)
-  - Google Gemini (`GEMINI_API_KEY`)
-  - Anthropic Claude (`ANTHROPIC_API_KEY`)
-  - OpenAI (`OPENAI_API_KEY`)
+- A personal OpenRouter API key for first launch. The build itself needs no credentials.
 
 ## Build from source
 
@@ -76,11 +72,8 @@ swift test
 
 ## First-Time Permissions Setup
 
-Click the AutoMac waveform icon in your macOS menu bar -> **Settings** -> **Permissions** and grant:
+1. **Connect OpenRouter.** Create a dedicated key in [OpenRouter Keys](https://openrouter.ai/settings/keys). Consider a $5 monthly key limit while you explore. This limits spending and does not add credits. Paste the key into AutoMac to verify it and save it in macOS Keychain. A saved key takes precedence over `OPENROUTER_API_KEY`.
+2. **Choose models.** The defaults are Gemini Decision 1 for actions and Gemini 3.5 Flash Lite for planning, answers and text extraction. Expand Advanced model settings to override individual roles. The [cost example](specs/onboarding.md#ballpark-in-usd) illustrates how charges vary.
+3. **Allow access and choose voice settings.** Enable Accessibility, Screen Recording, Microphone and Speech Recognition. Choose how AutoMac listens and whether replies use your Mac, OpenRouter or no speech. Cloud speech sends response text to OpenRouter and may incur extra charges.
 
-- **Accessibility** — required for `CGEvent` mouse and keyboard control
-- **Screen Recording** — required for `ScreenCaptureKit` screenshots
-- **Microphone** — required to capture voice commands
-- **Speech Recognition** — required for native macOS speech-to-text
-
-Then open the **Decision Model** tab in Settings, keep **OpenRouter** selected (or pick a direct provider), and save your `OPENROUTER_API_KEY` to the macOS Keychain. You can cycle through decision models at any time using the model menu / `↻` cycle button in the floating HUD or menu bar, or click **Retry with Next Model** after a run to compare speed and accuracy across models.
+You can quit and resume setup. After finishing, try **Open Calculator**. The example button uses local execution. Existing configured users can open **Review setup** from the menu bar. Review pauses commands and listening until you finish or cancel. Verifying a replacement key updates Keychain immediately.

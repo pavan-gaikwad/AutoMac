@@ -73,6 +73,7 @@ struct ShortcutHelpTab: View {
 private struct ModelSettingsTab: View {
     @ObservedObject var settings: SettingsStore
     @State private var apiKeyDraft: String = ""
+    @State private var confirmKeyRemoval = false
     @State private var customModelDraft: String = ""
     @State private var plannerModelDraft: String = ""
     @State private var answerModelDraft: String = ""
@@ -82,7 +83,7 @@ private struct ModelSettingsTab: View {
     var body: some View {
         Form {
             Section("OpenRouter Decision Model (/api/v1/decisions)") {
-                Picker("Decision Model", selection: Binding(
+                Picker("Actions", selection: Binding(
                     get: { settings.activeModelName },
                     set: {
                         settings.setModelName($0)
@@ -114,7 +115,7 @@ private struct ModelSettingsTab: View {
                 Toggle("Enable multi-step micro-planner", isOn: $settings.microPlannerEnabled)
 
                 if settings.microPlannerEnabled {
-                    Picker("Planning Model", selection: Binding(
+                    Picker("Planning", selection: Binding(
                         get: { settings.plannerModelName },
                         set: {
                             settings.plannerModelName = $0
@@ -145,7 +146,7 @@ private struct ModelSettingsTab: View {
             }
 
             Section("Text Helpers (OpenRouter Chat — Called Only When Text Is Needed)") {
-                Picker("Answer & Screen LLM", selection: Binding(
+                Picker("Answers", selection: Binding(
                     get: { settings.answerModelName },
                     set: {
                         settings.answerModelName = $0
@@ -169,7 +170,7 @@ private struct ModelSettingsTab: View {
                     .controlSize(.small)
                 }
 
-                Picker("Query Micro-Extractor LLM", selection: Binding(
+                Picker("Text extraction", selection: Binding(
                     get: { settings.extractorModelName },
                     set: {
                         settings.extractorModelName = $0
@@ -205,16 +206,30 @@ private struct ModelSettingsTab: View {
                     Button("Save to Keychain") {
                         do {
                             try settings.saveAPIKey(apiKeyDraft)
-                            saveFeedback = apiKeyDraft.isEmpty ? "Removed Keychain key." : "Saved to macOS Keychain."
+                            apiKeyDraft = ""
+                            saveFeedback = "Saved to macOS Keychain."
                         } catch {
                             saveFeedback = error.localizedDescription
                         }
                     }
                     .buttonStyle(.borderedProminent)
+                    .disabled(apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
 
                 HStack(spacing: 8) {
                     statusPill
+                    if settings.hasStoredKeychainKey() {
+                        Button("Remove key…") { confirmKeyRemoval = true }
+                            .confirmationDialog("Remove the saved OpenRouter key from this Mac?", isPresented: $confirmKeyRemoval, titleVisibility: .visible) {
+                                Button("Remove key", role: .destructive) {
+                                    do {
+                                        try settings.saveAPIKey("")
+                                        apiKeyDraft = ""
+                                        saveFeedback = settings.hasStoredKeychainKey() ? "Could not remove key." : "Removed Keychain key."
+                                    } catch { saveFeedback = error.localizedDescription }
+                                }
+                            }
+                    }
                     Spacer()
                     if let saveFeedback {
                         Text(saveFeedback)
@@ -278,7 +293,7 @@ private struct ModelSettingsTab: View {
         plannerModelDraft = settings.plannerModelName
         answerModelDraft = settings.answerModelName
         extractorModelDraft = settings.extractorModelName
-        apiKeyDraft = settings.hasStoredKeychainKey() ? settings.apiKey() : ""
+        apiKeyDraft = ""
         saveFeedback = nil
     }
 }

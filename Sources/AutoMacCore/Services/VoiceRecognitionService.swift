@@ -128,7 +128,7 @@ public final class VoiceRecognitionService: ObservableObject {
             )
         }
 
-        let speechAuthorized = await ensureSpeechAccess()
+        let speechAuthorized = await PermissionManager.ensureSpeechAccess()
         guard session === trace else { return }
         guard speechAuthorized else {
             throw VoiceRecognitionError.permissionDenied(
@@ -220,7 +220,7 @@ public final class VoiceRecognitionService: ObservableObject {
             }
         }
 
-        recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+        recognitionTask = recognizer.recognitionTask(with: request) { @Sendable [weak self] result, error in
             let transcript = result?.bestTranscription.formattedString
             let isFinal = result?.isFinal ?? false
             let errorMessage = error?.localizedDescription
@@ -460,21 +460,6 @@ public final class VoiceRecognitionService: ObservableObject {
             return true
         case .notDetermined:
             return await AVCaptureDevice.requestAccess(for: .audio)
-        default:
-            return false
-        }
-    }
-
-    private func ensureSpeechAccess() async -> Bool {
-        switch SFSpeechRecognizer.authorizationStatus() {
-        case .authorized:
-            return true
-        case .notDetermined:
-            return await withCheckedContinuation { continuation in
-                SFSpeechRecognizer.requestAuthorization { status in
-                    continuation.resume(returning: status == .authorized)
-                }
-            }
         default:
             return false
         }

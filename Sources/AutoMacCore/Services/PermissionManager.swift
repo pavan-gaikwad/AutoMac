@@ -79,12 +79,23 @@ public final class PermissionManager: ObservableObject {
     }
 
     public func requestSpeechRecognition() async {
-        await withCheckedContinuation { continuation in
-            SFSpeechRecognizer.requestAuthorization { _ in
-                continuation.resume()
+        _ = await Self.ensureSpeechAccess()
+        refresh()
+    }
+
+    static func ensureSpeechAccess(
+        status: SFSpeechRecognizerAuthorizationStatus = SFSpeechRecognizer.authorizationStatus(),
+        request: (@escaping @Sendable (SFSpeechRecognizerAuthorizationStatus) -> Void) -> Void = {
+            SFSpeechRecognizer.requestAuthorization($0)
+        }
+    ) async -> Bool {
+        guard status == .notDetermined else { return status == .authorized }
+        return await withCheckedContinuation { continuation in
+            // TCC may call back on a background queue. Only the awaiting task is main-actor bound.
+            request { @Sendable result in
+                continuation.resume(returning: result == .authorized)
             }
         }
-        refresh()
     }
 
     public func requestAllMissing() async {

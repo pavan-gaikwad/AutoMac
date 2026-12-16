@@ -30,3 +30,7 @@ Submit the signed disk image to Apple. Require acceptance, a stapled ticket, val
 Use the selected flat white A and cursor on black as the Finder icon for both local and distributed builds. Declare AutoMac.icns in Info.plist and copy the multi-resolution file into Contents/Resources before signing. Preserve the menu bar status symbols, bundle identifier and permissions. A missing icon must fail packaging.
 
 Ship version 0.1.1 (build 2) as AutoMac-0.1.1-arm64.dmg with the same Apple silicon distribution and notarization checks as v0.1.0. Keep v0.1.0 available. Verify the embedded icon and update the README download and checksum links.
+
+## Guided setup and speech fix · v0.1.2
+
+Ship [onboarding](onboarding.md) and the shared speech authorization callback fix in build 3. Retain the signed Apple silicon distribution workflow, bundle identity, icon, macOS 14 minimum, license and permissions. Publish AutoMac-0.1.2-arm64.dmg and its SHA-256 checksum as the latest GitHub release. Retain prior releases. Verify the README download anonymously. Leave the installed development copy and its user data untouched.

@@ -69,6 +69,8 @@ No early launch, navigation, remote planning or typing. No new permission requir
 ### Commit once
 @req: LOW_LATENCY.commit
 
+Speech authorization and recognition callbacks must accept delivery off the main thread. Share the authorization bridge with setup and Settings. Resume startup on the main actor, recheck the current session before starting audio and treat denied or restricted access as a failed start.
+
 **Accepts** partial and final recognition, release, stop, cancel and replacement. **Returns** one final goal only after release or Stop & Run, immediately when the final is available. End audio at release and allow 250 ms for ordinary finalization or a bounded extension for unstable endings. A newer invocation owns the HUD, approval, action and speech.
 **Errors** On timeout, offer uncertain text for review. Silence, failed startup, cancellation and stale callbacks execute nothing. Release already held keys and buttons, then stop further input.
 
