@@ -170,3 +170,9 @@ Use a staging repository with a non-maintainer account for GitHub checks. See th
 | DMG-03 | Try a failed submission or missing ticket. | Publication stops before any unapproved release is shared. |
 | DMG-04 | Follow the README download link, verify SHA-256 and open the GitHub bug form. | Public download matches the release. Both official DMG and source builds qualify. |
 | DMG-05 | Decline microphone access, then enable it and test a harmless voice command. | Denial does not execute the command. After granting access, voice input works. |
+
+## Application icon preview
+
+ICON-01 · Inspect the A and pointer in the selected monochrome design at 128, 32 and 16 px. Check the silhouette, contrast and transparent corners. Verify Finder rendering separately when integrated.
+
+ICON-02 · Check the v0.1.1 app in Finder on the mounted disk and after copying it. Expect the monochrome A and pointer, version 0.1.1 build 2 and unchanged menu bar symbols. Run scripts/test-app-icon.sh against both bundles. A disposable copy with the icon removed must fail validation. Verify both release links and the v0.1.1 checksum.

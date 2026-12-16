@@ -6,7 +6,7 @@ Control your Mac by voice or text. Open apps, switch tabs and search the web wit
 
 ## Install on Apple silicon
 
-**[Download AutoMac 0.1.0 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.0/AutoMac-0.1.0-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.0)
+**[Download AutoMac 0.1.1 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.1/AutoMac-0.1.1-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.1)
 
 The signed and notarized DMG requires macOS 14 Sonoma or later on Apple silicon. It does not run on Intel Macs.
 

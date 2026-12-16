@@ -24,3 +24,9 @@ Prepare a source-available release. Publish under AutoMac Community License 1.0 
 Publish AutoMac-0.1.0-arm64.dmg and its SHA-256 checksum on GitHub Releases for macOS 14 or later on Apple silicon. Build the release binary from clean tracked source in isolation. Preserve the local development app. Include the license and an Applications shortcut for drag installation. Keep the existing bundle identifier, version and permissions. Sign with the maintainer’s Developer ID Application identity, secure timestamp and hardened runtime with microphone and Apple Events permissions.
 
 Submit the signed disk image to Apple. Require acceptance, a stapled ticket, valid signatures, image verification and Gatekeeper approval for the disk image and copied app before publishing. Never upload credentials, private keys, unapproved binaries or build caches to GitHub. Verify the public asset checksum and document installation, system permissions and provider setup in the README. Accept official DMG users in the bug form. No Intel download or changes to runtime behavior.
+
+## App icon and installer · v0.1.1
+
+Use the selected flat white A and cursor on black as the Finder icon for both local and distributed builds. Declare AutoMac.icns in Info.plist and copy the multi-resolution file into Contents/Resources before signing. Preserve the menu bar status symbols, bundle identifier and permissions. A missing icon must fail packaging.
+
+Ship version 0.1.1 (build 2) as AutoMac-0.1.1-arm64.dmg with the same Apple silicon distribution and notarization checks as v0.1.0. Keep v0.1.0 available. Verify the embedded icon and update the README download and checksum links.

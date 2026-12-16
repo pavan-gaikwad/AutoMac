@@ -106,3 +106,7 @@ Implemented the [routing spec](specs/low-latency-commands.md#app-wide-routing-st
 
 - DMG-01–03 · Built arm64 from 3d6586c for macOS 14+. Verified the signed image, mounted layout, Applications link, license, copied app signature, hardened runtime, microphone and Apple Events entitlements. A changed image failed checksum verification as expected. Apple accepted the submission. Stapled and validated the ticket. Gatekeeper approved the image and copied app.
 - DMG-04–05 · Downloaded both public assets from GitHub. SHA-256 matched the local image. Gatekeeper accepted the downloaded DMG and app copied from it. Bug form accepts official DMG builds. First launch on a clean Mac and live microphone checks remain pending.
+
+## App icon · v0.1.1
+
+ICON-01–02 · Selected the flat monochrome A and cursor. Verified all ten icon sizes in the local build, mounted DMG and copied app. Missing icon failed validation. macOS preview displayed the mark with a light system frame. All 114 Swift tests passed. Apple notarized the image and Gatekeeper accepted both the image and copied app.

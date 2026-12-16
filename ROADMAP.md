@@ -28,3 +28,7 @@ Next validation is a live comparison of typed and voice commands, warm and cold 
 ### Apple silicon DMG
 
 [Installer spec](specs/public-release.md#apple-silicon-installer--v010) · [v0.1.0](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.0) published for Apple silicon on macOS 14+. Apple notarization, public checksum and Gatekeeper checks passed.
+
+### App icon
+
+The selected flat black-and-white A and cursor is bundled in v0.1.1. Menu bar status symbols are unchanged.
