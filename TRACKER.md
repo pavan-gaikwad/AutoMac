@@ -6,9 +6,9 @@
 
 [Release policy](specs/public-release.md) · [AutoMac Community License 1.0](LICENSE) · [Official repository](https://github.com/pavan-gaikwad/AutoMac)
 
-- PUB-01–04 · Issue forms cover bugs, feature requests and improvements. GitHub staging settings confirmed Issues and Discussions enabled, pull requests disabled and only the owner listed as a collaborator. Visitor submission tests pending.
+- PUB-01–04 · Issue forms cover bugs, feature requests and improvements. Verified public source access, Issues and Discussions enabled, pull requests disabled, private vulnerability reporting enabled and only the owner listed as a collaborator. Confirmed all three forms in the GitHub chooser and the required official-source checkbox in the bug form. No live issue submitted. Separate visitor write tests pending.
 - PUB-05–08 · Reviewed permitted use and branding examples against the license. No external legal review. No external Swift packages declared. Build products and local credentials excluded from the source release.
-- All 114 Swift tests passed. Live application checks below remain partial.
+- All 114 Swift tests passed from a clean source archive. Live application checks below remain partial.
 
 ## Application status
 
