@@ -4,7 +4,7 @@
 
 ## Scope
 
-Prepare a source-available release. Publish under AutoMac Community License 1.0 without requiring external legal review. Credit Pavan Gaikwad prominently. Require forks to identify their maintainer and support channel. Ask bug reporters to confirm they built from the official repository. The upstream maintainer alone develops and releases the official app. Accept bug reports and proposals through Issues, with Discussions for exploratory ideas. Disable pull requests and keep repository write access with the maintainer. Use private vulnerability reporting for sensitive issues.
+Prepare a source-available release. Publish under AutoMac Community License 1.0 without requiring external legal review. Credit Pavan Gaikwad prominently. Require forks to identify their maintainer and support channel. Ask bug reporters to confirm they used the official DMG or built from the official repository. The upstream maintainer alone develops and releases the official app. Accept bug reports and proposals through Issues, with Discussions for exploratory ideas. Disable pull requests and keep repository write access with the maintainer. Use private vulnerability reporting for sensitive issues.
 
 ## Decisions
 
@@ -18,3 +18,9 @@ Prepare a source-available release. Publish under AutoMac Community License 1.0 
 1. Review the license, ownership, provenance, secrets and personal data before publishing. Exclude local build products, credentials and private signing material.
 2. Verify the README, policy links and issue forms locally. On GitHub, verify issue creation and absence of PR creation from a visitor account. Verify private reporting before directing users there.
 3. Test the policy against the examples in [UI scenarios](../UI_TEST_SCENARIOS_SPEC.md). Record evidence and outstanding checks in the [tracker](../TRACKER.md).
+
+## Apple silicon installer · v0.1.0
+
+Publish AutoMac-0.1.0-arm64.dmg and its SHA-256 checksum on GitHub Releases for macOS 14 or later on Apple silicon. Build the release binary from clean tracked source in isolation. Preserve the local development app. Include the license and an Applications shortcut for drag installation. Keep the existing bundle identifier, version and permissions. Sign with the maintainer’s Developer ID Application identity, secure timestamp and hardened runtime with microphone and Apple Events permissions.
+
+Submit the signed disk image to Apple. Require acceptance, a stapled ticket, valid signatures, image verification and Gatekeeper approval for the disk image and copied app before publishing. Never upload credentials, private keys, unapproved binaries or build caches to GitHub. Verify the public asset checksum and document installation, system permissions and provider setup in the README. Accept official DMG users in the bug form. No Intel download or changes to runtime behavior.

@@ -24,3 +24,7 @@ Next validation is a live comparison of typed and voice commands, warm and cold 
 ## Public release
 
 [Release policy](specs/public-release.md) · [Published on GitHub](https://github.com/pavan-gaikwad/AutoMac) under AutoMac Community License 1.0. See the tracker for [PUB-01–08](UI_TEST_SCENARIOS_SPEC.md#public-release) checks before publication.
+
+### Apple silicon DMG
+
+[Installer spec](specs/public-release.md#apple-silicon-installer--v010) · [v0.1.0](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.0) published for Apple silicon on macOS 14+. Apple notarization, public checksum and Gatekeeper checks passed.

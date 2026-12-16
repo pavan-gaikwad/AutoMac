@@ -160,3 +160,13 @@ Use a staging repository with a non-maintainer account for GitHub checks. See th
 | PUB-06 | Compare a renamed public fork with its own logo, maintainer, support channel, notices, same license and complete public source against variants missing each requirement. | The complete example passes. Each omission fails. Factual attribution remains allowed. |
 | PUB-07 | Inspect the proposed source archive for build products, credentials, personal data and third-party materials. | Exclude private files and build outputs. Review attribution and ownership before publication. |
 | PUB-08 | Compare a default GitHub fork and a private build with downloads named AutoMac, AutoMac Pro and Unofficial AutoMac. Check a distinct product with “Based on AutoMac” in its credits. | The fork name alone, private build and factual credits pass. All three derivative product names fail, even with an unofficial disclaimer. |
+
+## GitHub installer
+
+| ID | Action | Expected result |
+|---|---|---|
+| DMG-01 | Open the release image on an Apple silicon Mac. Drag AutoMac to Applications, eject and open the app. | Finder shows the app, license and Applications shortcut. Gatekeeper accepts the copy. AutoMac appears in the menu bar. |
+| DMG-02 | Verify signatures, architecture, minimum OS, hardened runtime permissions and Apple ticket. Try a checksum mismatch on a disposable copy. | Only arm64 for macOS 14+, valid Developer ID and notarization. A changed copy fails verification. |
+| DMG-03 | Try a failed submission or missing ticket. | Publication stops before any unapproved release is shared. |
+| DMG-04 | Follow the README download link, verify SHA-256 and open the GitHub bug form. | Public download matches the release. Both official DMG and source builds qualify. |
+| DMG-05 | Decline microphone access, then enable it and test a harmless voice command. | Denial does not execute the command. After granting access, voice input works. |

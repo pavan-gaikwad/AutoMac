@@ -4,6 +4,18 @@
 
 Control your Mac by voice or text. Open apps, switch tabs and search the web with native macOS commands. For tasks that need visual context, AutoMac can use a vision model to interpret your screen.
 
+## Install on Apple silicon
+
+**[Download AutoMac 0.1.0 for macOS](https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.0/AutoMac-0.1.0-arm64.dmg)** · [Release notes and SHA-256 checksum](https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.0)
+
+The signed and notarized DMG requires macOS 14 Sonoma or later on Apple silicon. It does not run on Intel Macs.
+
+1. Open the DMG, drag **AutoMac** into **Applications**, then eject the disk image.
+2. Open AutoMac from Applications and click the waveform icon in the menu bar.
+3. Follow the [permissions and model setup instructions](#first-time-permissions-setup). Try “Open Safari” to test a local command.
+
+Visual commands may send screenshots to your chosen provider. Check what's visible on screen before using them.
+
 [Official source](https://github.com/pavan-gaikwad/AutoMac) · [Report a bug or request a feature](https://github.com/pavan-gaikwad/AutoMac/issues/new/choose) · [Discussions](https://github.com/pavan-gaikwad/AutoMac/discussions)
 
 Independent forks are maintained separately. Please report problems with a modified build to its maintainer.
@@ -32,7 +44,7 @@ For tasks that need visual control, AutoMac uses the following loop.
 4. **Safety Gate**: Pauses for explicit Approve / Deny confirmation before potentially destructive actions (or every step if enabled in Settings).
 5. **Act**: Executes native macOS actions via CoreGraphics (`CGEvent` clicks, drags, scrolling, Unicode typing, keyboard shortcuts), `NSWorkspace` / `open -a` app launching, `osascript` AppleScript, and optional `zsh` commands.
 
-## Requirements
+## Requirements for building from source
 
 - macOS 14.0+ (Sonoma or newer)
 - Swift 6 / Xcode command line tools
@@ -42,7 +54,7 @@ For tasks that need visual control, AutoMac uses the following loop.
   - Anthropic Claude (`ANTHROPIC_API_KEY`)
   - OpenAI (`OPENAI_API_KEY`)
 
-## Build & Run
+## Build from source
 
 ### 1. Build a proper `.app` bundle (Recommended)
 

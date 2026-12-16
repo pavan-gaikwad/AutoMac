@@ -9,7 +9,7 @@ body:
     attributes:
       label: Build source
       options:
-        - label: I reproduced this issue with unmodified source from pavan-gaikwad/AutoMac.
+        - label: I reproduced this issue using the official DMG or an unmodified build from pavan-gaikwad/AutoMac.
           required: true
   - type: textarea
     id: answer_0
