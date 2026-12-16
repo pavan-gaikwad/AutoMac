@@ -42,3 +42,7 @@ Show AutoMac commands and their results in a silent, captioned demo. Label simul
 ### Calendar example
 
 Use a clearly labeled simulation for the Calendar preview to avoid reading or editing connected calendars. Open Calendar, show the December 19, 2026 schedule, then move Design review to December 21 at 10 AM. Keep the time and duration unchanged and leave other events in place. Use the existing AutoMac command bar as the visual reference.
+
+## Launch page and sharing
+
+Publish a static, responsive landing page from main /docs at https://pavan-gaikwad.github.io/AutoMac/ and link it from the repository. Show the monochrome icon, “Your Mac. Just ask.”, the approved Calendar simulation with playback controls, the signed release download, Apple silicon and macOS requirements, and the OpenRouter key requirement. Include practical command examples, setup, costs, permissions, cloud data sharing, license limits, source and feedback links. Use locally hosted assets without tracking or third-party scripts. Provide a matching 1280 × 640 social image and accessible text alternatives. Keep the application and installer unchanged.

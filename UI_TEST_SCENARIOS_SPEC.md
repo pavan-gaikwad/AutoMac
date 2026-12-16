@@ -205,3 +205,9 @@ DMG-05 release follow-up · For v0.1.2, download the latest DMG from the README,
 
 - Play the GIF through the loop and open the linked MP4. Verify the simulation label remains visible. Calendar opens and shows both December 19 events. Only Design review moves to December 21, still 10–11 AM. Coffee break stays on December 19. No connected calendar is accessed. Check that captions and results remain readable at README width.
 - Reject unrelated windows, names, account information, keys, audio or identifying metadata. Disable images and verify the description, video link and installation instructions remain available.
+
+## Launch page
+
+- At desktop and phone widths, check the hero, readable requirements, keyboard navigation, demo playback controls, example commands, setup, license, source and feedback. Confirm direct links resolve from the project subpath.
+- With autoplay disabled or the video unavailable, keep the poster, text summary, video link and installer usable. Check for no automatic audio, no third-party scripts and no personal data in preview artwork.
+- Verify anonymous HTTPS access, the social image dimensions, the signed release target and checksum, and the repository homepage. Keep repository-specific social preview verification separate from page metadata.

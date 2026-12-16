@@ -2,6 +2,10 @@
 
 16 December 2026 · [Roadmap](ROADMAP.md) · [Latency plan](LATENCY_PLAN.md) · [Behavior spec](specs/low-latency-commands.md) · [UI scenarios](UI_TEST_SCENARIOS_SPEC.md)
 
+## Launch page · 16 December 2026
+
+Built the [GitHub Pages site](https://pavan-gaikwad.github.io/AutoMac/) from main /docs. Checked desktop and phone layouts, keyboard navigation to setup, the local assets, the poster and the direct MP4 fallback. Verified the public v0.1.2 DMG against its published SHA-256. GitHub confirmed the custom repository social image. No app or installer changes.
+
 ## README demo · 16 December 2026
 
 Published an 18-second Calendar simulation in the README. The looping GIF links to the MP4. Both show a sample design review moving from December 19 to December 21 at 10 AM.

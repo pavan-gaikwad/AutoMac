@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoMac — Control your Mac by voice or text</title>
+  <meta name="description" content="Open apps, search sites and manage your calendar with voice or text. Download AutoMac for Apple silicon Macs running macOS 14 or later.">
+  <link rel="canonical" href="https://pavan-gaikwad.github.io/AutoMac/">
+  <meta property="og:url" content="https://pavan-gaikwad.github.io/AutoMac/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AutoMac — Your Mac. Just ask.">
+  <meta property="og:description" content="Control your Mac by voice or text. Download the signed and notarized app for Apple silicon.">
+  <meta property="og:image" content="https://pavan-gaikwad.github.io/AutoMac/media/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="AutoMac. Control your Mac by voice or text.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <main>
+    <div class="sky">
+      <header>
+        <a class="brand" href="./"><img src="media/icon.png" width="52" height="52" alt="">AutoMac</a>
+        <nav aria-label="Main">
+          <a href="#examples">Examples</a>
+          <a href="#setup">Setup</a>
+          <a href="https://github.com/pavan-gaikwad/AutoMac">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <div class="intro">
+        <h1>Your Mac. Just ask.</h1>
+        <p>Open apps, search the web and move meetings. <br>Tell AutoMac what to do by voice or text.</p>
+        <a class="download" href="https://github.com/pavan-gaikwad/AutoMac/releases/download/v0.1.2/AutoMac-0.1.2-arm64.dmg">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download for Mac
+        </a>
+        <p class="requirements">Apple silicon · macOS 14 or later<br>Requires your own <a href="#costs">OpenRouter key</a></p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/calendar.jpg" aria-label="AutoMac Calendar simulation" aria-describedby="summary">
+          <source src="media/automac-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption id="summary"><a href="media/automac-demo.mp4">Calendar simulation (18s)</a> · Check December 19 and move a design review to Monday.</figcaption>
+      </figure>
+    </div>
+    <section id="examples">
+      <h2>Try saying it.</h2>
+      <div>
+        <p>Press <kbd>⌥</kbd> <kbd>Space</kbd> to speak, or type in the AutoMac command bar.</p>
+        <ul>
+          <li>“Open Calculator”</li>
+          <li>“Show Documents in Finder”</li>
+          <li>“Open Safari and search GitHub for Swift”</li>
+          <li>“What version of macOS am I running?”</li>
+        </ul>
+        <a href="https://github.com/pavan-gaikwad/AutoMac/blob/main/SHORTCUTS.md">Explore the shortcut guide</a>
+      </div>
+    </section>
+    <section id="setup">
+      <h2>Getting started</h2>
+      <div>
+        <h3>Install AutoMac</h3>
+        <p>Open the DMG and drag AutoMac into Applications. Launch it, connect your key and choose your models. Version 0.1.2 is signed and notarized for Apple silicon.</p>
+        <a href="https://github.com/pavan-gaikwad/AutoMac/releases/tag/v0.1.2">Release notes and checksum</a>
+        <h3 id="costs">What does it cost?</h3>
+        <p>AutoMac is free for individual use. You pay OpenRouter for AI requests. <a href="https://openrouter.ai/settings/keys">Create a dedicated key</a> and consider a $5 monthly spending limit. The limit caps spending and doesn’t add credits.</p>
+        <p>With the default models, 100 <a href="https://github.com/pavan-gaikwad/AutoMac/blob/main/specs/onboarding.md#ballpark-in-usd">example tasks</a> would cost about $0.16. Screenshots, retries and cloud speech can raise that estimate.</p>
+        <h3>What can AutoMac access?</h3>
+        <p>Setup requires Accessibility, Screen Recording, Microphone and Speech Recognition. Choose when AutoMac listens and whether it speaks replies.</p>
+        <p>Simple shortcuts can run locally. Cloud requests may send commands, app context and screenshots through OpenRouter to model providers. Check what’s on screen before using visual commands.</p>
+        <h3>Can I use it for work?</h3>
+        <p>You can install AutoMac for your own productivity, including paid work. Employer-managed installations, resale and commercial integration require separate permission. See the <a href="https://github.com/pavan-gaikwad/AutoMac/blob/main/LICENSE">source-available license</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>AutoMac by <a href="https://github.com/pavan-gaikwad">Pavan Gaikwad</a></span>
+    <a href="https://github.com/pavan-gaikwad/AutoMac/issues/new/choose">Report a bug or suggest a change</a>
+    <a href="https://github.com/pavan-gaikwad/AutoMac/discussions">Discussions</a>
+  </footer>
+</body>
+</html>
