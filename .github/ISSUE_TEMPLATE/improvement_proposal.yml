@@ -1,0 +1,24 @@
+name: Improvement proposal
+description: Suggest a change to existing behavior.
+body:
+  - type: markdown
+    attributes:
+      value: Please omit patches and private data. Report vulnerabilities privately through the Security tab.
+  - type: textarea
+    id: answer_0
+    attributes:
+      label: "Current behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_1
+    attributes:
+      label: "Proposed behavior"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_2
+    attributes:
+      label: "Who would benefit and how?"
+    validations:
+      required: true

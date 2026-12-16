@@ -1,0 +1,73 @@
+AutoMac Community License 1.0
+Copyright © 2026 Pavan Gaikwad
+
+1. Permission
+
+Pavan Gaikwad grants you, as an individual, a worldwide, royalty-free,
+nonexclusive license to copy, install, run, study, modify and distribute
+AutoMac, including its source code and binaries, subject to these terms.
+Each recipient receives the same permissions directly under this license.
+You retain rights in your original changes.
+
+2. Personal use, including work
+
+You may install and use AutoMac yourself for your own personal activities,
+learning and productivity, including doing paid work as an employee or
+freelancer. You may be paid for the work you produce using AutoMac.
+This license does not apply to your work product merely because you used
+AutoMac to create it.
+
+Organizations may not install, deploy or operate AutoMac, including on
+behalf of individual employees. Employer-managed installations are
+prohibited even when employees would use the app only for their own work.
+
+Except for the individual use above, commercial use is prohibited. You may
+not sell, rent or monetize AutoMac or its derivatives, distribute them for
+commercial advantage, integrate them into a commercial offering or provide
+their functionality to others as a commercial service.
+
+3. Sharing copies and changes
+
+You may make private changes without publishing them. If you give anyone
+a copy, whether as source or a binary, include this license and retain all
+copyright and attribution notices. Distribute the software only under this
+license, without additional restrictions or a fee.
+
+If you share a modified version with anyone, at the time of distribution
+make its complete corresponding source publicly available for free under
+this same license. Identify your changes and provide recipients with a
+public link to the source for the exact version shared. Keep it available
+while distributing that version. Include the preferred form for editing,
+build scripts and instructions needed to build and install it. Do not
+include private signing keys or credentials. A public source repository
+containing that version can itself satisfy the source requirement.
+
+4. Independent branding
+
+If you promote a fork as a separate project or distribute a modified
+version, give it a distinct name and branding. You may not use AutoMac
+as all or part of its project or product name, even with a qualifier
+such as "Pro" or "Unofficial". Do not use the AutoMac logo as your own
+or imply that your version is official or endorsed by Pavan Gaikwad.
+Before sharing a modified build, replace the app name and logo in the
+app, installer and download listing wherever they appear as branding.
+
+Identify the maintainer of your distributed version and provide a separate
+channel for support and bug reports. Do not direct your users to the
+official AutoMac issue tracker for problems with your version.
+
+A GitHub fork retaining the default repository name alone does not
+violate this section. Private builds need no renaming. You may use
+AutoMac for factual attribution, compatibility statements and historical
+references. Preserve the notices required by section 3.
+
+5. Other permissions and warranty
+
+Uses outside these terms require separate written permission from Pavan
+Gaikwad. Third-party materials remain subject to their own licenses.
+
+To the extent permitted by law, the software is provided as is, without
+warranties of any kind, including merchantability, fitness for a particular
+purpose and noninfringement. To the extent permitted by law, the copyright
+holder is not liable for claims or damages arising from the software or
+its use.

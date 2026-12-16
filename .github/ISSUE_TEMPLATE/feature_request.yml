@@ -1,0 +1,24 @@
+name: Feature request
+description: Request a new capability.
+body:
+  - type: markdown
+    attributes:
+      value: Please omit patches and private data. Report vulnerabilities privately through the Security tab.
+  - type: textarea
+    id: answer_0
+    attributes:
+      label: "What are you trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_1
+    attributes:
+      label: "What should AutoMac do?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_2
+    attributes:
+      label: "How would you check that it works?"
+    validations:
+      required: true

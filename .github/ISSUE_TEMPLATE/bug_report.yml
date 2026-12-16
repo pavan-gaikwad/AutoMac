@@ -1,0 +1,37 @@
+name: Bug report
+description: Describe something that went wrong.
+body:
+  - type: markdown
+    attributes:
+      value: Please omit patches and private data. Report vulnerabilities privately through the Security tab.
+  - type: checkboxes
+    id: official
+    attributes:
+      label: Build source
+      options:
+        - label: I reproduced this issue with unmodified source from pavan-gaikwad/AutoMac.
+          required: true
+  - type: textarea
+    id: answer_0
+    attributes:
+      label: "AutoMac and macOS versions"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_1
+    attributes:
+      label: "Steps to reproduce with sample data"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_2
+    attributes:
+      label: "Expected result"
+    validations:
+      required: true
+  - type: textarea
+    id: answer_3
+    attributes:
+      label: "Actual result"
+    validations:
+      required: true

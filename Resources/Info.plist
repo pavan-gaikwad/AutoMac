@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>AutoMac</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.automac.app</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>AutoMac</string>
+    <key>CFBundleDisplayName</key>
+    <string>AutoMac</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>AutoMac needs microphone access to listen to your voice commands.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>AutoMac uses macOS on-device Speech Recognition to transcribe your voice commands.</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>AutoMac captures screenshots of your screen so the decision model can see what is on screen and determine the next native macOS action.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>AutoMac sends Apple Events to automate macOS applications on your behalf.</string>
+</dict>
+</plist>
